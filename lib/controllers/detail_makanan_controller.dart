@@ -36,7 +36,7 @@ class DetailMakananController extends GetxController {
     double hargaSatuan = double.tryParse(makanan.harga.replaceAll('.', '')) ?? 0.0;
 
     subtotal.value = hargaSatuan * jumlah;
-    ppn.value = subtotal.value * 0.11;
+    ppn.value = subtotal.value * 0.05;
     totalBayar.value = subtotal.value + ppn.value;
   }
 

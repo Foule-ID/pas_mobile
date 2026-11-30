@@ -66,13 +66,13 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   const SizedBox(height: 4),
                   const CustomText(
-                    text: "Arhaqi FadilGaffari",
+                    text: "Arhaqi FadilGaffari/05/11pplg2",
                     fontSize: 18,
                     color: Colors.black,
                   ),
                   const SizedBox(height: 8),
                   const CustomText(
-                    text: "This is not your username or pin. This name will be visible to your WhatsApp contacts.",
+                    text: "Gak Tau Males Pengen Beli Truck.",
                     fontSize: 13,
                     color: Colors.grey,
                   ),
