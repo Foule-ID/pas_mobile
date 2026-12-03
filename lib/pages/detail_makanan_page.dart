@@ -4,7 +4,9 @@ import 'package:pas_mobile/component/custom_button.dart';
 import 'package:pas_mobile/component/custom_textview.dart';
 import 'package:pas_mobile/component/custom_detail_item.dart';
 import 'package:pas_mobile/controllers/detail_makanan_controller.dart';
+import 'package:pas_mobile/controllers/keranjang_controller.dart';
 import 'package:pas_mobile/component/custom_textfield.dart';
+import 'package:pas_mobile/routes.dart';
 
 class DetailMakananPage extends StatelessWidget {
 
@@ -13,6 +15,7 @@ class DetailMakananPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(DetailMakananController());
+    final keranjangController = Get.put(KeranjangController());
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FB),
@@ -27,6 +30,21 @@ class DetailMakananPage extends StatelessWidget {
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
+        actions: [
+          Obx(() => TextButton.icon(
+                onPressed: () {
+                  Get.toNamed(Routes.keranjang);
+                },
+                icon: const Icon(Icons.shopping_cart, color: Colors.blue),
+                label: Text(
+                  "${keranjangController.totalItem}",
+                  style: const TextStyle(
+                    color: Colors.blue,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              )),
+        ],
       ),
 
       body: SingleChildScrollView(
@@ -111,6 +129,24 @@ class DetailMakananPage extends StatelessWidget {
                   controller.hitungTransaksi();
                 },
               ),
+
+              const SizedBox(height: 12),
+
+              CustumeButton(
+                text: "Tambah ke Keranjang",
+                width: double.infinity,
+                height: 52,
+                borderRadius: 12,
+                backgroundColor: Colors.orange,
+                textColor: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                onPressed: () {
+                  controller.tambahKeKeranjang();
+                },
+              ),
+
+              const SizedBox(height: 16),
 
               Obx(() => Container(
                 width: double.infinity,

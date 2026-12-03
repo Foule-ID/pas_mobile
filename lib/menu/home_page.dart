@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobile/routes.dart';
 import 'package:pas_mobile/controllers/list_makanan_controller.dart';
+import 'package:pas_mobile/controllers/keranjang_controller.dart';
 import 'package:pas_mobile/component/custom_makanan.dart';
 
 
@@ -9,6 +10,7 @@ class HomePage extends StatelessWidget {
   HomePage({super.key});
 
   final controller = Get.put(ListMakananController());
+  final keranjangController = Get.put(KeranjangController());
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +26,21 @@ class HomePage extends StatelessWidget {
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
+        actions: [
+          Obx(() => TextButton.icon(
+                onPressed: () {
+                  Get.toNamed(Routes.keranjang);
+                },
+                icon: const Icon(Icons.shopping_cart, color: Colors.blue),
+                label: Text(
+                  "${keranjangController.totalItem}",
+                  style: const TextStyle(
+                    color: Colors.blue,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              )),
+        ],
       ),
 
       body: controller.dataMakanan.isEmpty

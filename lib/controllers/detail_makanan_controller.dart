@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:pas_mobile/models/makanan_model.dart';
+import 'package:pas_mobile/controllers/keranjang_controller.dart';
 import 'package:flutter/material.dart';
 
 
@@ -38,6 +39,12 @@ class DetailMakananController extends GetxController {
     subtotal.value = hargaSatuan * jumlah;
     ppn.value = subtotal.value * 0.05;
     totalBayar.value = subtotal.value + ppn.value;
+  }
+
+  void tambahKeKeranjang() {
+    int jumlah = int.tryParse(jumlahController.text) ?? 1;
+    final keranjangController = Get.put(KeranjangController());
+    keranjangController.tambahKeKeranjang(makanan, jumlah: jumlah);
   }
 
 }
